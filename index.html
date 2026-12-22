@@ -5,10 +5,842 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AR Créditos · Créditos personales en La Plata y todo el país</title>
 <meta name="description" content="Simulá tu cuota y pedí tu crédito personal por WhatsApp. Desde $50.000 hasta $500.000. La Plata y todo el país.">
+<meta name="theme-color" content="#0B1F2E"><!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créditos AR · Créditos personales en La Plata y todo el país</title>
+<meta name="description" content="Simulá tu cuota y pedí tu crédito personal por WhatsApp. Desde $50.000 hasta $500.000. La Plata y todo el país.">
 <meta name="theme-color" content="#0B1F2E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B1F2E;--ink2:#14344B;--green:#74ACDF;--green-d:#2A6AA3;--sand:#F4F6F5;--line:#E1E7E5;--txt:#1B2B38;--mut:#5C6E7A;--gold:#F6B40E}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--txt);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+/* nav */
+header{border-top:6px solid transparent;border-image:linear-gradient(#74ACDF 0 33%,#fff 33% 66%,#74ACDF 66% 100%) 1;position:sticky;top:0;z-index:20;background:rgba(11,31,46,.96);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:17px}
+.logo i{position:relative;width:34px;height:34px;border-radius:10px;background:var(--green);display:grid;place-items:center;font-style:normal;font-size:14px;color:#0B1F2E;font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:12px;padding:12px 20px;text-decoration:none;transition:transform .12s,background .12s}
+.btn:active{transform:scale(.98)}
+.btn-g{background:var(--green);color:#0B1F2E}.btn-g:hover{background:#8FBFE8}
+.btn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-sm{padding:8px 14px;font-size:14px}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 100%);color:#fff;padding:44px 0 56px}
+.hero-grid{display:grid;gap:32px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+h1{font-size:clamp(30px,6.4vw,50px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--green)}
+.lead{margin:16px 0 24px;color:#C4D3DC;font-size:17px;max-width:520px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.pills span{font-size:13px;color:#C4D3DC;border:1px solid rgba(255,255,255,.18);padding:5px 12px;border-radius:99px}
+/* simulador */
+.sim{background:#fff;color:var(--txt);border-radius:20px;padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.sim h2{font-size:18px;margin-bottom:16px}
+.lbl{font-size:13px;font-weight:600;color:var(--mut);display:flex;justify-content:space-between;margin:14px 0 8px}
+.lbl b{color:var(--txt);font-size:15px}
+input[type=range]{width:100%;accent-color:var(--green);height:28px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:70px;padding:10px 8px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:600;font-size:14px;color:var(--txt);cursor:pointer}
+.seg button.on{border-color:var(--green);background:#EAF3FB;color:var(--green-d)}
+.res{margin-top:18px;background:var(--ink);color:#fff;border-radius:14px;padding:16px 18px}
+.res small{color:#9FB6C4;font-size:13px}
+.cuota{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.res .row{display:flex;justify-content:space-between;font-size:14px;color:#C4D3DC;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.12)}
+.sim .btn{width:100%;margin-top:14px}
+.nota{font-size:12px;color:var(--mut);margin-top:10px}
+/* secciones */
+section{padding:56px 0}
+.alt{background:var(--sand)}
+h2.t{font-size:clamp(24px,4.6vw,34px);line-height:1.15;font-weight:800;letter-spacing:-.015em;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:28px;max-width:560px}
+.steps{display:grid;gap:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;gap:16px}
+.step .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--green);font-weight:800;display:grid;place-items:center}
+.step h3{font-size:17px;margin-bottom:2px}.step p{color:var(--mut);font-size:15px}
+.req{display:grid;gap:10px}
+.req div{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.req svg{flex:none;margin-top:2px}
+/* form */
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;max-width:640px}
+.f{display:grid;gap:14px}
+.f2{display:grid;gap:14px}
+label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-bottom:5px}
+input[type=text],input[type=tel],input[type=number],select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--txt)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(116,172,223,.30)}
+textarea{min-height:80px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut)}
+.chk input{margin-top:3px;accent-color:var(--green);width:18px;height:18px;flex:none}
+.hp{position:absolute;left:-9999px;opacity:0}
+.ok{display:none;text-align:center;padding:12px 4px}
+.ok h3{font-size:22px;margin:10px 0 6px}.ok p{color:var(--mut);margin-bottom:16px}
+.err{color:#C0392B;font-size:14px;display:none}
+/* faq */
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--green-d);font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin-top:10px;font-size:15px}
+footer{background:var(--ink);color:#9FB6C4;padding:36px 0 90px;font-size:13px}
+footer b{color:#fff}
+footer p{margin-top:10px;max-width:760px}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;background:#25D366;color:#053d1c;font-weight:800;padding:14px 18px;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28);display:flex;gap:8px;align-items:center}
+@media(min-width:820px){
+ .hero{padding:72px 0 84px}.hero-grid{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px}
+ .steps{grid-template-columns:repeat(3,1fr)}.step{flex-direction:column}
+ .req{grid-template-columns:repeat(2,1fr)}.f2{grid-template-columns:1fr 1fr}
+ .card{padding:30px}
+}
+.logo i::after{content:'';position:absolute;right:-3px;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--gold);border:2px solid var(--ink)}
+footer{border-top:6px solid transparent;border-image:linear-gradient(#74ACDF 0 33%,#fff 33% 66%,#74ACDF 66% 100%) 1}
+.hero::after{content:'';display:block}
+.sun{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:1px}
+.com{background:linear-gradient(160deg,#74ACDF 0%,#9CC6EA 100%);color:#0B1F2E;position:relative;overflow:hidden}
+.com::before{content:'';position:absolute;right:-45px;top:-45px;width:110px;height:110px;border-radius:50%;background:rgba(246,180,14,.45)}
+.com .wrap{position:relative}
+.com h2.t{max-width:640px}
+.com .sub{color:#173B58;max-width:600px}
+.cg{display:grid;gap:12px;margin:24px 0}
+.cg div{background:rgba(255,255,255,.72);border-radius:16px;padding:16px 18px}
+.cg b{display:block;font-size:16px;margin-bottom:2px}
+.cg span{font-size:14.5px;color:#27465E}
+.com .btn{background:#0B1F2E;color:#fff}
+@media(min-width:820px){.cg{grid-template-columns:repeat(3,1fr)}}
+
+.stars{color:var(--gold);letter-spacing:2px;font-size:18px}
+.ops{display:grid;gap:12px;margin:18px 0 28px}
+.op{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.op p{margin:6px 0 8px;font-size:15px}.op small{color:var(--mut);font-weight:600}
+.avg{display:flex;align-items:center;gap:10px;margin-bottom:4px;font-weight:700}
+.vacio{color:var(--mut);background:#fff;border:1px dashed var(--line);border-radius:16px;padding:18px;text-align:center}
+.pick{display:flex;gap:4px}.pick button{background:none;border:0;font-size:32px;line-height:1;color:#CBD5DB;cursor:pointer;padding:2px}
+.pick button.on{color:var(--gold)}
+@media(min-width:820px){.ops{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#"><i>AR</i><span>Créditos AR</span></a>
+  <a class="btn btn-g btn-sm" href="#solicitar">Pedir crédito</a>
+</div></header>
+
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="tag"><i class="sun"></i>La Plata · Todo el país</span>
+    <h1>Tu crédito personal, <em>simple y por WhatsApp</em></h1>
+    <p class="lead">Elegí cuánto necesitás, mirá tu cuota al instante y pedilo desde el celular. Sin vueltas ni filas.</p>
+    <div class="hero-cta">
+      <a class="btn btn-g" href="#solicitar">Solicitar mi crédito</a>
+      <a class="btn btn-o" id="waHero" href="#" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+    </div>
+    <div class="pills"><span>Desde $50.000</span><span>Hasta $500.000</span><span>Cuotas fijas</span></div>
+  </div>
+
+  <div class="sim" id="simulador">
+    <h2>Simulá tu cuota</h2>
+    <div class="lbl"><span>¿Cuánto necesitás?</span><b id="vMonto"></b></div>
+    <input type="range" id="monto" min="50000" max="500000" step="10000" value="150000" aria-label="Monto">
+    <div class="lbl"><span>¿Cada cuánto pagás?</span></div>
+    <div class="seg" id="segFrec"></div>
+    <div class="lbl"><span>Cantidad de cuotas</span></div>
+    <div class="seg" id="segCuotas"></div>
+    <div class="res">
+      <small id="rLabel">Pagás</small>
+      <div class="cuota" id="rCuota"></div>
+      <div class="row"><span>Total a devolver</span><b id="rTotal"></b></div>
+    </div>
+    <button class="btn btn-g" id="pedir">Pedir este crédito</button>
+    <p class="nota">Valores de referencia, sujetos a evaluación crediticia y aprobación.</p>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <h2 class="t">Cómo funciona</h2>
+  <p class="sub">Tres pasos y lo resolvés desde tu celular.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h3>Simulá y pedí</h3><p>Elegí monto y cuotas, y completá tus datos en un minuto.</p></div></div>
+    <div class="step"><div class="n">2</div><div><h3>Te contactamos</h3><p>Revisamos tu solicitud y te escribimos por WhatsApp.</p></div></div>
+    <div class="step"><div class="n">3</div><div><h3>Recibís y pagás</h3><p>Si se aprueba, acordamos la entrega y tus cuotas fijas con fechas claras.</p></div></div>
+  </div>
+</div></section>
+
+<section class="com"><div class="wrap">
+  <h2 class="t">No queremos que seas un cliente más. Queremos que seas parte de la comunidad.</h2>
+  <p class="sub">En Créditos AR te conocemos por tu nombre, te acompañamos en cada cuota y crecemos juntos.</p>
+  <div class="cg">
+    <div><b>Trato cercano</b><span>Hablás con personas, no con un robot. Te respondemos por WhatsApp.</span></div>
+    <div><b>Crecemos juntos</b><span>Quien paga en fecha puede acceder a montos más altos en su próximo crédito.</span></div>
+    <div><b>Todo claro</b><span>Sabés cuánto pagás, cuándo y el total antes de aceptar.</span></div>
+  </div>
+  <a class="btn" href="#solicitar">Quiero sumarme</a>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2 class="t">Qué necesitás</h2>
+  <p class="sub">Requisitos básicos para pedir tu crédito.</p>
+  <div class="req" id="req"></div>
+</div></section>
+
+<section id="solicitar"><div class="wrap">
+  <h2 class="t">Pedí tu crédito</h2>
+  <p class="sub">Completá el formulario y te respondemos por WhatsApp.</p>
+  <div class="card">
+    <form id="form" class="f" novalidate>
+      <div class="f2">
+        <div><label for="nombre">Nombre y apellido</label><input type="text" id="nombre" autocomplete="name" required></div>
+        <div><label for="dni">DNI</label><input type="text" id="dni" inputmode="numeric" maxlength="9" autocomplete="off" required></div>
+      </div>
+      <div class="f2">
+        <div><label for="tel">WhatsApp</label><input type="tel" id="tel" inputmode="tel" placeholder="Ej: 221 555 1234" autocomplete="tel" required></div>
+        <div><label for="loc">Localidad y provincia</label><input type="text" id="loc" placeholder="Ej: La Plata, Buenos Aires" required></div>
+      </div>
+      <div class="f2">
+        <div><label for="ocup">¿A qué te dedicás?</label><input type="text" id="ocup" placeholder="Ej: Empleado, comerciante, jubilado" required></div>
+        <div><label for="fMonto">Monto que necesitás</label>
+          <select id="fMonto"></select></div>
+      </div>
+      <div class="f2">
+        <div><label for="fFrec">Frecuencia de pago</label><select id="fFrec"></select></div>
+        <div><label for="fCuotas">Cuotas</label><select id="fCuotas"></select></div>
+      </div>
+      <div><label for="msg">Comentario (opcional)</label><textarea id="msg"></textarea></div>
+      <input class="hp" type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="chk"><input type="checkbox" id="ok"><span>Acepto que me contacten por WhatsApp para evaluar mi solicitud y que mis datos se usen solo para eso.</span></label>
+      <p class="err" id="err"></p>
+      <button class="btn btn-g" type="submit" id="send">Enviar solicitud</button>
+    </form>
+    <div class="ok" id="done">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#74ACDF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l3 3 5-6"/></svg>
+      <h3>¡Solicitud enviada!</h3>
+      <p>Te vamos a escribir por WhatsApp. Si querés ir más rápido, escribinos ahora.</p>
+      <a class="btn btn-g" id="waDone" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="t">Lo que dicen nuestros clientes</h2>
+  <div class="avg" id="avg"></div>
+  <div class="ops" id="ops"></div>
+  <div class="card">
+    <h3 style="font-size:19px;margin-bottom:4px">Contanos cómo te tratamos</h3>
+    <p class="sub" style="margin-bottom:14px">Tu opinión nos ayuda a mejorar y a que otros nos conozcan.</p>
+    <form id="fop" class="f" novalidate>
+      <div><label>Tu calificación</label><div class="pick" id="pick"></div></div>
+      <div><label for="opN">Tu nombre (podés poner solo el nombre y la inicial)</label><input type="text" id="opN" maxlength="40" autocomplete="given-name"></div>
+      <div><label for="opT">Tu comentario</label><textarea id="opT" maxlength="400"></textarea></div>
+      <input class="hp" type="text" id="opW" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" id="opE"></p>
+      <button class="btn btn-g" type="submit" id="opS">Enviar opinión</button>
+    </form>
+    <div class="ok" id="opD"><h3>¡Gracias por tu opinión!</h3><p>La revisamos y se publica en breve.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap" style="max-width:720px">
+  <h2 class="t">Preguntas frecuentes</h2>
+  <p class="sub"></p>
+  <details><summary>¿Cuánto tarda la respuesta?</summary><p>Revisamos cada solicitud y te escribimos por WhatsApp. Cuanto más completos estén tus datos, más rápido avanzamos.</p></details>
+  <details><summary>¿Cómo pago las cuotas?</summary><p>Las cuotas son fijas y con fecha clara. Te enviamos un recordatorio antes de cada vencimiento y coordinamos el medio de pago por WhatsApp.</p></details>
+  <details><summary>¿Puedo pedir si no vivo en La Plata?</summary><p>Sí, trabajamos para todo el país. Escribinos y vemos cómo coordinar la entrega y los pagos.</p></details>
+  <details><summary>¿Qué pasa si me atraso en una cuota?</summary><p>Avisanos antes del vencimiento y buscamos una solución. Los atrasos pueden tener un recargo, que te informamos antes de aceptar el crédito.</p></details>
+  <details><summary>¿Mis datos están seguros?</summary><p>Usamos tus datos solo para evaluar tu solicitud y contactarte. No los compartimos con terceros.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <b>Créditos AR</b> · Una comunidad, no solo un crédito<br> · La Plata, Buenos Aires · Todo el país
+  <p>Los valores del simulador son de referencia y no constituyen una oferta. Todo crédito está sujeto a evaluación y aprobación. Antes de aceptar, te informamos el monto total a devolver y las condiciones. [COMPLETAR: datos de inscripción, TNA y CFT cuando correspondan]</p>
+</div></footer>
+
+<a class="wa" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.200-4.800A8.500 8.500 0 1 1 21 11.500Z"/></svg>
+  WhatsApp
+</a>
+
+<script>
+/* ===== CONFIGURACIÓN (editá solo esto) ===== */
+const CFG = {
+  nombre: "Créditos AR",
+  whatsapp: "5492216437170",      // código de país + 9 + área + número
+  montoMin: 50000, montoMax: 500000, montoPaso: 10000, montoInicial: 150000,
+  tasaMensual: 0.25,              // interés simple por mes sobre el monto (REFERENCIA: ajustar)
+  frecuencias: {
+    semanal:   { label: "Semanal",   meses: 7/30,  cuotas: [4, 8, 12, 16] },
+    quincenal: { label: "Quincenal", meses: 15/30, cuotas: [2, 4, 6, 8] },
+    mensual:   { label: "Mensual",   meses: 1,      cuotas: [2, 3, 4, 6] }
+  },
+  requisitos: [
+    "DNI argentino vigente",
+    "Ser mayor de 18 años",
+    "Tener ingresos o una actividad que puedas comentarnos",
+    "Un número de WhatsApp activo"
+  ],
+  /* Para que las solicitudes lleguen a ControlCredit: completar con tu Supabase */
+  supabaseUrl: "",                // ej: https://xxxx.supabase.co
+  supabaseKey: ""                 // clave "anon public"
+};
+/* ========================================== */
+
+const $ = id => document.getElementById(id);
+const money = n => "$" + Math.round(n).toLocaleString("es-AR");
+const wa = txt => "https://wa.me/" + CFG.whatsapp + (txt ? "?text=" + encodeURIComponent(txt) : "");
+let st = { monto: CFG.montoInicial, frec: "semanal", cuotas: 8 };
+
+function calc(){
+  const f = CFG.frecuencias[st.frec];
+  const total = st.monto * (1 + CFG.tasaMensual * f.meses * st.cuotas);
+  const cuota = Math.ceil(total / st.cuotas / 100) * 100;
+  return { cuota, total: cuota * st.cuotas, f };
+}
+function seg(el, items, cur, fn){
+  el.innerHTML = "";
+  items.forEach(([k, t]) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = t;
+    if (String(k) === String(cur)) b.className = "on";
+    b.onclick = () => fn(k); el.appendChild(b);
+  });
+}
+function paint(){
+  const f = CFG.frecuencias[st.frec];
+  if (!f.cuotas.includes(st.cuotas)) st.cuotas = f.cuotas[Math.floor(f.cuotas.length / 2)];
+  $("vMonto").textContent = money(st.monto);
+  seg($("segFrec"), Object.entries(CFG.frecuencias).map(([k, v]) => [k, v.label]), st.frec, k => { st.frec = k; paint(); });
+  seg($("segCuotas"), f.cuotas.map(c => [c, c + " cuotas"]), st.cuotas, k => { st.cuotas = +k; paint(); });
+  const r = calc();
+  $("rLabel").textContent = "Pagás " + st.cuotas + " cuotas " + (st.frec === "mensual" ? "mensuales" : st.frec === "semanal" ? "semanales" : "quincenales") + " de";
+  $("rCuota").textContent = money(r.cuota);
+  $("rTotal").textContent = money(r.total);
+  syncForm();
+}
+function fillSelect(el, opts, val){
+  el.innerHTML = opts.map(([k, t]) => `<option value="${k}"${String(k) === String(val) ? " selected" : ""}>${t}</option>`).join("");
+}
+function syncForm(){
+  const montos = []; for (let m = CFG.montoMin; m <= CFG.montoMax; m += CFG.montoPaso) montos.push([m, money(m)]);
+  fillSelect($("fMonto"), montos, st.monto);
+  fillSelect($("fFrec"), Object.entries(CFG.frecuencias).map(([k, v]) => [k, v.label]), st.frec);
+  fillSelect($("fCuotas"), CFG.frecuencias[st.frec].cuotas.map(c => [c, c + " cuotas"]), st.cuotas);
+}
+$("monto").min = CFG.montoMin; $("monto").max = CFG.montoMax; $("monto").step = CFG.montoPaso; $("monto").value = st.monto;
+$("monto").oninput = e => { st.monto = +e.target.value; paint(); };
+$("fMonto").onchange = e => { st.monto = +e.target.value; $("monto").value = st.monto; paint(); };
+$("fFrec").onchange = e => { st.frec = e.target.value; paint(); };
+$("fCuotas").onchange = e => { st.cuotas = +e.target.value; paint(); };
+$("pedir").onclick = () => $("solicitar").scrollIntoView({ behavior: "smooth" });
+
+$("req").innerHTML = CFG.requisitos.map(t => `<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A6AA3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>${t}</span></div>`).join("");
+const hola = "Hola " + CFG.nombre + ", quiero consultar por un crédito.";
+["waHero", "waFab"].forEach(i => $(i).href = wa(hola));
+
+/* ===== envío ===== */
+let enviando = false;
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (enviando || $("web").value) return;           // honeypot anti-spam
+  const err = m => { $("err").textContent = m; $("err").style.display = "block"; };
+  $("err").style.display = "none";
+  const d = {
+    nombre: $("nombre").value.trim(), dni: $("dni").value.replace(/\D/g, ""),
+    telefono: $("tel").value.replace(/[^\d+]/g, ""), localidad: $("loc").value.trim(),
+    ocupacion: $("ocup").value.trim(), monto: st.monto, cuotas: st.cuotas, frecuencia: st.frec,
+    mensaje: $("msg").value.trim()
+  };
+  if (d.nombre.length < 3) return err("Ingresá tu nombre y apellido.");
+  if (d.dni.length < 7 || d.dni.length > 9) return err("Revisá tu DNI (7 u 8 números).");
+  if (d.telefono.replace(/\D/g, "").length < 8) return err("Revisá tu número de WhatsApp.");
+  if (!d.localidad || !d.ocupacion) return err("Completá localidad y ocupación.");
+  if (!$("ok").checked) return err("Tenés que aceptar que te contactemos.");
+
+  enviando = true; $("send").textContent = "Enviando…"; $("send").disabled = true;
+  const r = calc();
+  const resumen = `Hola ${CFG.nombre}, soy ${d.nombre} (DNI ${d.dni}). Quiero un crédito de ${money(d.monto)} en ${d.cuotas} cuotas ${d.frecuencia === "mensual" ? "mensuales" : d.frecuencia === "semanal" ? "semanales" : "quincenales"} de ${money(r.cuota)}. Soy de ${d.localidad}.`;
+  let guardado = false;
+  if (CFG.supabaseUrl && CFG.supabaseKey) {
+    try {
+      const res = await fetch(CFG.supabaseUrl + "/rest/v1/solicitudes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: CFG.supabaseKey, Authorization: "Bearer " + CFG.supabaseKey, Prefer: "return=minimal" },
+        body: JSON.stringify({ ...d, cuota_estimada: r.cuota, total_estimado: r.total })
+      });
+      guardado = res.ok;
+    } catch (_) {}
+  }
+  $("waDone").href = wa(resumen);
+  $("form").style.display = "none"; $("done").style.display = "block";
+  if (!guardado) window.open(wa(resumen), "_blank");   // respaldo: que llegue igual por WhatsApp
+  $("solicitar").scrollIntoView({ behavior: "smooth" });
+});
+
+/* ===== opiniones ===== */
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const est = n => "★".repeat(n) + "☆".repeat(5 - n);
+let rate = 0;
+function pickPaint(){ $("pick").innerHTML = ""; for (let i = 1; i <= 5; i++){ const b = document.createElement("button"); b.type = "button"; b.textContent = "★"; b.setAttribute("aria-label", i + " estrellas"); if (i <= rate) b.className = "on"; b.onclick = () => { rate = i; pickPaint(); }; $("pick").appendChild(b); } }
+pickPaint();
+async function cargarOpiniones(){
+  if (!CFG.supabaseUrl) { $("ops").innerHTML = '<div class="vacio">Sé el primero en dejar tu opinión.</div>'; return; }
+  try {
+    const r = await fetch(CFG.supabaseUrl + "/rest/v1/opiniones?aprobada=eq.true&select=nombre,estrellas,comentario,created_at&order=created_at.desc&limit=12", { headers: { apikey: CFG.supabaseKey, Authorization: "Bearer " + CFG.supabaseKey } });
+    const l = r.ok ? await r.json() : [];
+    if (!l.length) { $("ops").innerHTML = '<div class="vacio">Sé el primero en dejar tu opinión.</div>'; return; }
+    const prom = l.reduce((a, o) => a + o.estrellas, 0) / l.length;
+    $("avg").innerHTML = '<span class="stars">' + est(Math.round(prom)) + "</span><span>" + prom.toFixed(1).replace(".", ",") + " · " + l.length + (l.length === 1 ? " opinión" : " opiniones") + "</span>";
+    $("ops").innerHTML = l.map(o => '<div class="op"><span class="stars">' + est(o.estrellas) + "</span><p>" + esc(o.comentario) + "</p><small>" + esc(o.nombre) + "</small></div>").join("");
+  } catch (_) { $("ops").innerHTML = ""; }
+}
+cargarOpiniones();
+$("fop").addEventListener("submit", async e => {
+  e.preventDefault();
+  if ($("opW").value) return;
+  const er = m => { $("opE").textContent = m; $("opE").style.display = "block"; };
+  $("opE").style.display = "none";
+  const nombre = $("opN").value.trim(), comentario = $("opT").value.trim();
+  if (!rate) return er("Elegí cuántas estrellas nos ponés.");
+  if (nombre.length < 2) return er("Poné tu nombre.");
+  if (comentario.length < 10) return er("Contanos un poco más en tu comentario.");
+  if (!CFG.supabaseUrl) return er("Por ahora no se pueden recibir opiniones. Probá más tarde.");
+  $("opS").disabled = true; $("opS").textContent = "Enviando…";
+  try {
+    const r = await fetch(CFG.supabaseUrl + "/rest/v1/opiniones", { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.supabaseKey, Authorization: "Bearer " + CFG.supabaseKey, Prefer: "return=minimal" }, body: JSON.stringify({ nombre, estrellas: rate, comentario, aprobada: false }) });
+    if (!r.ok) throw 0;
+    $("fop").style.display = "none"; $("opD").style.display = "block";
+  } catch (_) { er("No se pudo enviar. Probá de nuevo."); $("opS").disabled = false; $("opS").textContent = "Enviar opinión"; }
+});
+
+paint();
+</script>
+</body>
+</html>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+J<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créditos AR · Créditos personales en La Plata y todo el país</title>
+<meta name="description" content="Simulá tu cuota y pedí tu crédito personal por WhatsApp. Desde $50.000 hasta $500.000. La Plata y todo el país.">
+<meta name="theme-color" content="#0B1F2E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B1F2E;--ink2:#14344B;--green:#74ACDF;--green-d:#2A6AA3;--sand:#F4F6F5;--line:#E1E7E5;--txt:#1B2B38;--mut:#5C6E7A;--gold:#F6B40E}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--txt);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+/* nav */
+header{border-top:6px solid transparent;border-image:linear-gradient(#74ACDF 0 33%,#fff 33% 66%,#74ACDF 66% 100%) 1;position:sticky;top:0;z-index:20;background:rgba(11,31,46,.96);backdrop-filter:blur(8px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:17px}
+.logo i{position:relative;width:34px;height:34px;border-radius:10px;background:var(--green);display:grid;place-items:center;font-style:normal;font-size:14px;color:#0B1F2E;font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:12px;padding:12px 20px;text-decoration:none;transition:transform .12s,background .12s}
+.btn:active{transform:scale(.98)}
+.btn-g{background:var(--green);color:#0B1F2E}.btn-g:hover{background:#8FBFE8}
+.btn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}
+.btn-sm{padding:8px 14px;font-size:14px}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink2) 100%);color:#fff;padding:44px 0 56px}
+.hero-grid{display:grid;gap:32px}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+h1{font-size:clamp(30px,6.4vw,50px);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--green)}
+.lead{margin:16px 0 24px;color:#C4D3DC;font-size:17px;max-width:520px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.pills span{font-size:13px;color:#C4D3DC;border:1px solid rgba(255,255,255,.18);padding:5px 12px;border-radius:99px}
+/* simulador */
+.sim{background:#fff;color:var(--txt);border-radius:20px;padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.sim h2{font-size:18px;margin-bottom:16px}
+.lbl{font-size:13px;font-weight:600;color:var(--mut);display:flex;justify-content:space-between;margin:14px 0 8px}
+.lbl b{color:var(--txt);font-size:15px}
+input[type=range]{width:100%;accent-color:var(--green);height:28px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:70px;padding:10px 8px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:600;font-size:14px;color:var(--txt);cursor:pointer}
+.seg button.on{border-color:var(--green);background:#EAF3FB;color:var(--green-d)}
+.res{margin-top:18px;background:var(--ink);color:#fff;border-radius:14px;padding:16px 18px}
+.res small{color:#9FB6C4;font-size:13px}
+.cuota{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.res .row{display:flex;justify-content:space-between;font-size:14px;color:#C4D3DC;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.12)}
+.sim .btn{width:100%;margin-top:14px}
+.nota{font-size:12px;color:var(--mut);margin-top:10px}
+/* secciones */
+section{padding:56px 0}
+.alt{background:var(--sand)}
+h2.t{font-size:clamp(24px,4.6vw,34px);line-height:1.15;font-weight:800;letter-spacing:-.015em;margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:28px;max-width:560px}
+.steps{display:grid;gap:14px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;gap:16px}
+.step .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--green);font-weight:800;display:grid;place-items:center}
+.step h3{font-size:17px;margin-bottom:2px}.step p{color:var(--mut);font-size:15px}
+.req{display:grid;gap:10px}
+.req div{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.req svg{flex:none;margin-top:2px}
+/* form */
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;max-width:640px}
+.f{display:grid;gap:14px}
+.f2{display:grid;gap:14px}
+label{font-size:13px;font-weight:600;color:var(--mut);display:block;margin-bottom:5px}
+input[type=text],input[type=tel],input[type=number],select,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--txt)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(116,172,223,.30)}
+textarea{min-height:80px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut)}
+.chk input{margin-top:3px;accent-color:var(--green);width:18px;height:18px;flex:none}
+.hp{position:absolute;left:-9999px;opacity:0}
+.ok{display:none;text-align:center;padding:12px 4px}
+.ok h3{font-size:22px;margin:10px 0 6px}.ok p{color:var(--mut);margin-bottom:16px}
+.err{color:#C0392B;font-size:14px;display:none}
+/* faq */
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--green-d);font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin-top:10px;font-size:15px}
+footer{background:var(--ink);color:#9FB6C4;padding:36px 0 90px;font-size:13px}
+footer b{color:#fff}
+footer p{margin-top:10px;max-width:760px}
+.wa{position:fixed;right:16px;bottom:16px;z-index:30;background:#25D366;color:#053d1c;font-weight:800;padding:14px 18px;border-radius:99px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28);display:flex;gap:8px;align-items:center}
+@media(min-width:820px){
+ .hero{padding:72px 0 84px}.hero-grid{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px}
+ .steps{grid-template-columns:repeat(3,1fr)}.step{flex-direction:column}
+ .req{grid-template-columns:repeat(2,1fr)}.f2{grid-template-columns:1fr 1fr}
+ .card{padding:30px}
+}
+.logo i::after{content:'';position:absolute;right:-3px;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--gold);border:2px solid var(--ink)}
+footer{border-top:6px solid transparent;border-image:linear-gradient(#74ACDF 0 33%,#fff 33% 66%,#74ACDF 66% 100%) 1}
+.hero::after{content:'';display:block}
+.sun{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:1px}
+.com{background:linear-gradient(160deg,#74ACDF 0%,#9CC6EA 100%);color:#0B1F2E;position:relative;overflow:hidden}
+.com::before{content:'';position:absolute;right:-45px;top:-45px;width:110px;height:110px;border-radius:50%;background:rgba(246,180,14,.45)}
+.com .wrap{position:relative}
+.com h2.t{max-width:640px}
+.com .sub{color:#173B58;max-width:600px}
+.cg{display:grid;gap:12px;margin:24px 0}
+.cg div{background:rgba(255,255,255,.72);border-radius:16px;padding:16px 18px}
+.cg b{display:block;font-size:16px;margin-bottom:2px}
+.cg span{font-size:14.5px;color:#27465E}
+.com .btn{background:#0B1F2E;color:#fff}
+@media(min-width:820px){.cg{grid-template-columns:repeat(3,1fr)}}
+
+.stars{color:var(--gold);letter-spacing:2px;font-size:18px}
+.ops{display:grid;gap:12px;margin:18px 0 28px}
+.op{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.op p{margin:6px 0 8px;font-size:15px}.op small{color:var(--mut);font-weight:600}
+.avg{display:flex;align-items:center;gap:10px;margin-bottom:4px;font-weight:700}
+.vacio{color:var(--mut);background:#fff;border:1px dashed var(--line);border-radius:16px;padding:18px;text-align:center}
+.pick{display:flex;gap:4px}.pick button{background:none;border:0;font-size:32px;line-height:1;color:#CBD5DB;cursor:pointer;padding:2px}
+.pick button.on{color:var(--gold)}
+@media(min-width:820px){.ops{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#"><i>AR</i><span>Créditos AR</span></a>
+  <a class="btn btn-g btn-sm" href="#solicitar">Pedir crédito</a>
+</div></header>
+
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="tag"><i class="sun"></i>La Plata · Todo el país</span>
+    <h1>Tu crédito personal, <em>simple y por WhatsApp</em></h1>
+    <p class="lead">Elegí cuánto necesitás, mirá tu cuota al instante y pedilo desde el celular. Sin vueltas ni filas.</p>
+    <div class="hero-cta">
+      <a class="btn btn-g" href="#solicitar">Solicitar mi crédito</a>
+      <a class="btn btn-o" id="waHero" href="#" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+    </div>
+    <div class="pills"><span>Desde $50.000</span><span>Hasta $500.000</span><span>Cuotas fijas</span></div>
+  </div>
+
+  <div class="sim" id="simulador">
+    <h2>Simulá tu cuota</h2>
+    <div class="lbl"><span>¿Cuánto necesitás?</span><b id="vMonto"></b></div>
+    <input type="range" id="monto" min="50000" max="500000" step="10000" value="150000" aria-label="Monto">
+    <div class="lbl"><span>¿Cada cuánto pagás?</span></div>
+    <div class="seg" id="segFrec"></div>
+    <div class="lbl"><span>Cantidad de cuotas</span></div>
+    <div class="seg" id="segCuotas"></div>
+    <div class="res">
+      <small id="rLabel">Pagás</small>
+      <div class="cuota" id="rCuota"></div>
+      <div class="row"><span>Total a devolver</span><b id="rTotal"></b></div>
+    </div>
+    <button class="btn btn-g" id="pedir">Pedir este crédito</button>
+    <p class="nota">Valores de referencia, sujetos a evaluación crediticia y aprobación.</p>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <h2 class="t">Cómo funciona</h2>
+  <p class="sub">Tres pasos y lo resolvés desde tu celular.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h3>Simulá y pedí</h3><p>Elegí monto y cuotas, y completá tus datos en un minuto.</p></div></div>
+    <div class="step"><div class="n">2</div><div><h3>Te contactamos</h3><p>Revisamos tu solicitud y te escribimos por WhatsApp.</p></div></div>
+    <div class="step"><div class="n">3</div><div><h3>Recibís y pagás</h3><p>Si se aprueba, acordamos la entrega y tus cuotas fijas con fechas claras.</p></div></div>
+  </div>
+</div></section>
+
+<section class="com"><div class="wrap">
+  <h2 class="t">No queremos que seas un cliente más. Queremos que seas parte de la comunidad.</h2>
+  <p class="sub">En Créditos AR te conocemos por tu nombre, te acompañamos en cada cuota y crecemos juntos.</p>
+  <div class="cg">
+    <div><b>Trato cercano</b><span>Hablás con personas, no con un robot. Te respondemos por WhatsApp.</span></div>
+    <div><b>Crecemos juntos</b><span>Quien paga en fecha puede acceder a montos más altos en su próximo crédito.</span></div>
+    <div><b>Todo claro</b><span>Sabés cuánto pagás, cuándo y el total antes de aceptar.</span></div>
+  </div>
+  <a class="btn" href="#solicitar">Quiero sumarme</a>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2 class="t">Qué necesitás</h2>
+  <p class="sub">Requisitos básicos para pedir tu crédito.</p>
+  <div class="req" id="req"></div>
+</div></section>
+
+<section id="solicitar"><div class="wrap">
+  <h2 class="t">Pedí tu crédito</h2>
+  <p class="sub">Completá el formulario y te respondemos por WhatsApp.</p>
+  <div class="card">
+    <form id="form" class="f" novalidate>
+      <div class="f2">
+        <div><label for="nombre">Nombre y apellido</label><input type="text" id="nombre" autocomplete="name" required></div>
+        <div><label for="dni">DNI</label><input type="text" id="dni" inputmode="numeric" maxlength="9" autocomplete="off" required></div>
+      </div>
+      <div class="f2">
+        <div><label for="tel">WhatsApp</label><input type="tel" id="tel" inputmode="tel" placeholder="Ej: 221 555 1234" autocomplete="tel" required></div>
+        <div><label for="loc">Localidad y provincia</label><input type="text" id="loc" placeholder="Ej: La Plata, Buenos Aires" required></div>
+      </div>
+      <div class="f2">
+        <div><label for="ocup">¿A qué te dedicás?</label><input type="text" id="ocup" placeholder="Ej: Empleado, comerciante, jubilado" required></div>
+        <div><label for="fMonto">Monto que necesitás</label>
+          <select id="fMonto"></select></div>
+      </div>
+      <div class="f2">
+        <div><label for="fFrec">Frecuencia de pago</label><select id="fFrec"></select></div>
+        <div><label for="fCuotas">Cuotas</label><select id="fCuotas"></select></div>
+      </div>
+      <div><label for="msg">Comentario (opcional)</label><textarea id="msg"></textarea></div>
+      <input class="hp" type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="chk"><input type="checkbox" id="ok"><span>Acepto que me contacten por WhatsApp para evaluar mi solicitud y que mis datos se usen solo para eso.</span></label>
+      <p class="err" id="err"></p>
+      <button class="btn btn-g" type="submit" id="send">Enviar solicitud</button>
+    </form>
+    <div class="ok" id="done">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#74ACDF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l3 3 5-6"/></svg>
+      <h3>¡Solicitud enviada!</h3>
+      <p>Te vamos a escribir por WhatsApp. Si querés ir más rápido, escribinos ahora.</p>
+      <a class="btn btn-g" id="waDone" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="t">Lo que dicen nuestros clientes</h2>
+  <div class="avg" id="avg"></div>
+  <div class="ops" id="ops"></div>
+  <div class="card">
+    <h3 style="font-size:19px;margin-bottom:4px">Contanos cómo te tratamos</h3>
+    <p class="sub" style="margin-bottom:14px">Tu opinión nos ayuda a mejorar y a que otros nos conozcan.</p>
+    <form id="fop" class="f" novalidate>
+      <div><label>Tu calificación</label><div class="pick" id="pick"></div></div>
+      <div><label for="opN">Tu nombre (podés poner solo el nombre y la inicial)</label><input type="text" id="opN" maxlength="40" autocomplete="given-name"></div>
+      <div><label for="opT">Tu comentario</label><textarea id="opT" maxlength="400"></textarea></div>
+      <input class="hp" type="text" id="opW" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" id="opE"></p>
+      <button class="btn btn-g" type="submit" id="opS">Enviar opinión</button>
+    </form>
+    <div class="ok" id="opD"><h3>¡Gracias por tu opinión!</h3><p>La revisamos y se publica en breve.</p></div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap" style="max-width:720px">
+  <h2 class="t">Preguntas frecuentes</h2>
+  <p class="sub"></p>
+  <details><summary>¿Cuánto tarda la respuesta?</summary><p>Revisamos cada solicitud y te escribimos por WhatsApp. Cuanto más completos estén tus datos, más rápido avanzamos.</p></details>
+  <details><summary>¿Cómo pago las cuotas?</summary><p>Las cuotas son fijas y con fecha clara. Te enviamos un recordatorio antes de cada vencimiento y coordinamos el medio de pago por WhatsApp.</p></details>
+  <details><summary>¿Puedo pedir si no vivo en La Plata?</summary><p>Sí, trabajamos para todo el país. Escribinos y vemos cómo coordinar la entrega y los pagos.</p></details>
+  <details><summary>¿Qué pasa si me atraso en una cuota?</summary><p>Avisanos antes del vencimiento y buscamos una solución. Los atrasos pueden tener un recargo, que te informamos antes de aceptar el crédito.</p></details>
+  <details><summary>¿Mis datos están seguros?</summary><p>Usamos tus datos solo para evaluar tu solicitud y contactarte. No los compartimos con terceros.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  <b>Créditos AR</b> · Una comunidad, no solo un crédito<br> · La Plata, Buenos Aires · Todo el país
+  <p>Los valores del simulador son de referencia y no constituyen una oferta. Todo crédito está sujeto a evaluación y aprobación. Antes de aceptar, te informamos el monto total a devolver y las condiciones. [COMPLETAR: datos de inscripción, TNA y CFT cuando correspondan]</p>
+</div></footer>
+
+<a class="wa" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.200-4.800A8.500 8.500 0 1 1 21 11.500Z"/></svg>
+  WhatsApp
+</a>
+
+<script>
+/* ===== CONFIGURACIÓN (editá solo esto) ===== */
+const CFG = {
+  nombre: "Créditos AR",
+  whatsapp: "5492216437170",      // código de país + 9 + área + número
+  montoMin: 50000, montoMax: 500000, montoPaso: 10000, montoInicial: 150000,
+  tasaMensual: 0.25,              // interés simple por mes sobre el monto (REFERENCIA: ajustar)
+  frecuencias: {
+    semanal:   { label: "Semanal",   meses: 7/30,  cuotas: [4, 8, 12, 16] },
+    quincenal: { label: "Quincenal", meses: 15/30, cuotas: [2, 4, 6, 8] },
+    mensual:   { label: "Mensual",   meses: 1,      cuotas: [2, 3, 4, 6] }
+  },
+  requisitos: [
+    "DNI argentino vigente",
+    "Ser mayor de 18 años",
+    "Tener ingresos o una actividad que puedas comentarnos",
+    "Un número de WhatsApp activo"
+  ],
+  /* Para que las solicitudes lleguen a ControlCredit: completar con tu Supabase */
+  supabaseUrl: "",                // ej: https://xxxx.supabase.co
+  supabaseKey: ""                 // clave "anon public"
+};
+/* ========================================== */
+
+const $ = id => document.getElementById(id);
+const money = n => "$" + Math.round(n).toLocaleString("es-AR");
+const wa = txt => "https://wa.me/" + CFG.whatsapp + (txt ? "?text=" + encodeURIComponent(txt) : "");
+let st = { monto: CFG.montoInicial, frec: "semanal", cuotas: 8 };
+
+function calc(){
+  const f = CFG.frecuencias[st.frec];
+  const total = st.monto * (1 + CFG.tasaMensual * f.meses * st.cuotas);
+  const cuota = Math.ceil(total / st.cuotas / 100) * 100;
+  return { cuota, total: cuota * st.cuotas, f };
+}
+function seg(el, items, cur, fn){
+  el.innerHTML = "";
+  items.forEach(([k, t]) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = t;
+    if (String(k) === String(cur)) b.className = "on";
+    b.onclick = () => fn(k); el.appendChild(b);
+  });
+}
+function paint(){
+  const f = CFG.frecuencias[st.frec];
+  if (!f.cuotas.includes(st.cuotas)) st.cuotas = f.cuotas[Math.floor(f.cuotas.length / 2)];
+  $("vMonto").textContent = money(st.monto);
+  seg($("segFrec"), Object.entries(CFG.frecuencias).map(([k, v]) => [k, v.label]), st.frec, k => { st.frec = k; paint(); });
+  seg($("segCuotas"), f.cuotas.map(c => [c, c + " cuotas"]), st.cuotas, k => { st.cuotas = +k; paint(); });
+  const r = calc();
+  $("rLabel").textContent = "Pagás " + st.cuotas + " cuotas " + (st.frec === "mensual" ? "mensuales" : st.frec === "semanal" ? "semanales" : "quincenales") + " de";
+  $("rCuota").textContent = money(r.cuota);
+  $("rTotal").textContent = money(r.total);
+  syncForm();
+}
+function fillSelect(el, opts, val){
+  el.innerHTML = opts.map(([k, t]) => `<option value="${k}"${String(k) === String(val) ? " selected" : ""}>${t}</option>`).join("");
+}
+function syncForm(){
+  const montos = []; for (let m = CFG.montoMin; m <= CFG.montoMax; m += CFG.montoPaso) montos.push([m, money(m)]);
+  fillSelect($("fMonto"), montos, st.monto);
+  fillSelect($("fFrec"), Object.entries(CFG.frecuencias).map(([k, v]) => [k, v.label]), st.frec);
+  fillSelect($("fCuotas"), CFG.frecuencias[st.frec].cuotas.map(c => [c, c + " cuotas"]), st.cuotas);
+}
+$("monto").min = CFG.montoMin; $("monto").max = CFG.montoMax; $("monto").step = CFG.montoPaso; $("monto").value = st.monto;
+$("monto").oninput = e => { st.monto = +e.target.value; paint(); };
+$("fMonto").onchange = e => { st.monto = +e.target.value; $("monto").value = st.monto; paint(); };
+$("fFrec").onchange = e => { st.frec = e.target.value; paint(); };
+$("fCuotas").onchange = e => { st.cuotas = +e.target.value; paint(); };
+$("pedir").onclick = () => $("solicitar").scrollIntoView({ behavior: "smooth" });
+
+$("req").innerHTML = CFG.requisitos.map(t => `<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A6AA3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>${t}</span></div>`).join("");
+const hola = "Hola " + CFG.nombre + ", quiero consultar por un crédito.";
+["waHero", "waFab"].forEach(i => $(i).href = wa(hola));
+
+/* ===== envío ===== */
+let enviando = false;
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (enviando || $("web").value) return;           // honeypot anti-spam
+  const err = m => { $("err").textContent = m; $("err").style.display = "block"; };
+  $("err").style.display = "none";
+  const d = {
+    nombre: $("nombre").value.trim(), dni: $("dni").value.replace(/\D/g, ""),
+    telefono: $("tel").value.replace(/[^\d+]/g, ""), localidad: $("loc").value.trim(),
+    ocupacion: $("ocup").value.trim(), monto: st.monto, cuotas: st.cuotas, frecuencia: st.frec,
+    mensaje: $("msg").value.trim()
+  };
+  if (d.nombre.length < 3) return err("Ingresá tu nombre y apellido.");
+  if (d.dni.length < 7 || d.dni.length > 9) return err("Revisá tu DNI (7 u 8 números).");
+  if (d.telefono.replace(/\D/g, "").length < 8) return err("Revisá tu número de WhatsApp.");
+  if (!d.localidad || !d.ocupacion) return err("Completá localidad y ocupación.");
+  if (!$("ok").checked) return err("Tenés que aceptar que te contactemos.");
+
+  enviando = true; $("send").textContent = "Enviando…"; $("send").disabled = true;
+  const r = calc();
+  const resumen = `Hola ${CFG.nombre}, soy ${d.nombre} (DNI ${d.dni}). Quiero un crédito de ${money(d.monto)} en ${d.cuotas} cuotas ${d.frecuencia === "mensual" ? "mensuales" : d.frecuencia === "semanal" ? "semanales" : "quincenales"} de ${money(r.cuota)}. Soy de ${d.localidad}.`;
+  let guardado = false;
+  if (CFG.supabaseUrl && CFG.supabaseKey) {
+    try {
+      const res = await fetch(CFG.supabaseUrl + "/rest/v1/solicitudes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: CFG.supabaseKey, Authorization: "Bearer " + CFG.supabaseKey, Prefer: "return=minimal" },
+        body: JSON.stringify({ ...d, cuota_estimada: r.cuota, total_estimado: r.total })
+      });
+      guardado = res.ok;
+    } catch (_) {}
+  }
+  $("waDone").href = wa(resumen);
+  $("form").style.display = "none"; $("done").style.display = "block";
+  if (!guardado) window.open(wa(resumen), "_blank");   // respaldo: que llegue igual por WhatsApp
+  $("solicitar").scrollIntoView({ behavior: "smooth" });
+});
+
+/* ===== opiniones ===== */
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const est = n => "★".repeat(n) + "☆".repeat(5 - n);
+let rate = 0;
+function pickPaint(){ $("pick").innerHTML = ""; for (let i = 1; i <= 5; i++){ const b = document.createElement("button"); b.type = "button"; b.textContent = "★"; b.setAttribute("aria-label", i + " estrellas"); if (i <= rate) b.className = "on"; b.onclick = () => { rate = i; pickPaint(); }; $("pick").appendChild(b); } }
+pickPaint();
+async function cargarOpiniones(){
+  if (!CFG.supabaseUrl) { $("ops").innerHTML = '<div class="vacio">Sé el primero en dejar tu opinión.</div>'; return; }
+  try {
+    const r = await fetch(CFG.supabaseUrl + "/rest/v1/opiniones?aprobada=eq.true&select=nombre,estrellas,comentario,created_at&order=created_at.desc&limit=12", { headers: { apikey: CFG.supabaseKey, Authorization: "Bearer " + CFG.supabaseKey } });
+    const l = r.ok ? await r.json() : [];
+    if (!l.length) { $("ops").innerHTML = '<div class="vacio">Sé el primero en dejar tu opinión.</div>'; return; }
+    const prom = l.reduce((a, o) => a + o.estrellas, 0) / l.length;
+    $("avg").innerHTML = '<span class="stars">' + est(Math.round(prom)) + "</span><span>" + prom.toFixed(1).replace(".", ",") + " · " + l.length + (l.length === 1 ? " opinión" : " opiniones") + "</span>";
+    $("ops").innerHTML = l.map(o => '<div class="op"><span class="stars">' + est(o.estrellas) + "</span><p>" + esc(o.comentario) + "</p><small>" + esc(o.nombre) + "</small></div>").join("");
+  } catch (_) { $("ops").innerHTML = ""; }
+}
+cargarOpiniones();
+$("fop").addEventListener("submit", async e => {
+  e.preventDefault();
+  if ($("opW").value) return;
+  const er = m => { $("opE").textContent = m; $("opE").style.display = "block"; };
+  $("opE").style.display = "none";
+  const nombre = $("opN").value.trim(), comentario = $("opT").value.trim();
+  if (!rate) return er("Elegí cuántas estrellas nos ponés.");
+  if (nombre.length < 2) return er("Poné tu nombre.");
+  if (comentario.length < 10) return er("Contanos un poco más en tu comentario.");
+  if (!CFG.supabaseUrl) return er("Por ahora no se pueden recibir opiniones. Probá más tarde.");
+  $("opS").disabled = true; $("opS").textContent = "Enviando…";
+  try {
+    const r = await fetch(CFG.supabaseUrl + "/rest/v1/opiniones", { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.supabaseKey, Authorization: "Bearer " + CFG.supabaseKey, Prefer: "return=minimal" }, body: JSON.stringify({ nombre, estrellas: rate, comentario, aprobada: false }) });
+    if (!r.ok) throw 0;
+    $("fop").style.display = "none"; $("opD").style.display = "block";
+  } catch (_) { er("No se pudo enviar. Probá de nuevo."); $("opS").disabled = false; $("opS").textContent = "Enviar opinión"; }
+});
+
+paint();
+</script>
+</body>
+</html>
+akarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0B1F2E;--ink2:#14344B;--green:#12B886;--green-d:#0B8F67;--sand:#F4F6F5;--line:#E1E7E5;--txt:#1B2B38;--mut:#5C6E7A;--gold:#F2B63D}
 *{box-sizing:border-box;margin:0;padding:0}
