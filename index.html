@@ -280,8 +280,8 @@ const CFG = {
     "Un número de WhatsApp activo"
   ],
   /* Para que las solicitudes lleguen a ControlCredit: completar con tu Supabase */
-  supabaseUrl: "",                // ej: https://xxxx.supabase.co
-  supabaseKey: ""                 // clave "anon public"
+  supabaseUrl: "https://jlwfuaokefwxbwdfvppo.supabase.co",                // ej: https://xxxx.supabase.co
+  supabaseKey: "sb_publishable_j-xJJUtfNfJJd_TkDnBeCg_dco6hFRA"                 // clave "anon public"
 };
 /* ========================================== */
 
@@ -363,7 +363,7 @@ $("form").addEventListener("submit", async e => {
     try {
       const res = await fetch(CFG.supabaseUrl + "/rest/v1/solicitudes", {
         method: "POST",
-        headers: { "Content-Type": "application/json", apikey: CFG.supabaseKey, Authorization: "Bearer " + CFG.supabaseKey, Prefer: "return=minimal" },
+        headers: { "Content-Type": "application/json", apikey: CFG.supabaseKey, Prefer: "return=minimal" },
         body: JSON.stringify({ ...d, cuota_estimada: r.cuota, total_estimado: r.total })
       });
       guardado = res.ok;
@@ -384,7 +384,7 @@ pickPaint();
 async function cargarOpiniones(){
   if (!CFG.supabaseUrl) { $("ops").innerHTML = '<div class="vacio">Sé el primero en dejar tu opinión.</div>'; return; }
   try {
-    const r = await fetch(CFG.supabaseUrl + "/rest/v1/opiniones?aprobada=eq.true&select=nombre,estrellas,comentario,created_at&order=created_at.desc&limit=12", { headers: { apikey: CFG.supabaseKey, Authorization: "Bearer " + CFG.supabaseKey } });
+    const r = await fetch(CFG.supabaseUrl + "/rest/v1/opiniones?aprobada=eq.true&select=nombre,estrellas,comentario,created_at&order=created_at.desc&limit=12", { headers: { apikey: CFG.supabaseKey } });
     const l = r.ok ? await r.json() : [];
     if (!l.length) { $("ops").innerHTML = '<div class="vacio">Sé el primero en dejar tu opinión.</div>'; return; }
     const prom = l.reduce((a, o) => a + o.estrellas, 0) / l.length;
@@ -405,7 +405,7 @@ $("fop").addEventListener("submit", async e => {
   if (!CFG.supabaseUrl) return er("Por ahora no se pueden recibir opiniones. Probá más tarde.");
   $("opS").disabled = true; $("opS").textContent = "Enviando…";
   try {
-    const r = await fetch(CFG.supabaseUrl + "/rest/v1/opiniones", { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.supabaseKey, Authorization: "Bearer " + CFG.supabaseKey, Prefer: "return=minimal" }, body: JSON.stringify({ nombre, estrellas: rate, comentario, aprobada: false }) });
+    const r = await fetch(CFG.supabaseUrl + "/rest/v1/opiniones", { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.supabaseKey, Prefer: "return=minimal" }, body: JSON.stringify({ nombre, estrellas: rate, comentario, aprobada: false }) });
     if (!r.ok) throw 0;
     $("fop").style.display = "none"; $("opD").style.display = "block";
   } catch (_) { er("No se pudo enviar. Probá de nuevo."); $("opS").disabled = false; $("opS").textContent = "Enviar opinión"; }
