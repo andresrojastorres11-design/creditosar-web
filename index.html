@@ -118,6 +118,25 @@ footer{border-top:6px solid transparent;border-image:linear-gradient(#74ACDF 0 3
 .pick{display:flex;gap:4px}.pick button{background:none;border:0;font-size:32px;line-height:1;color:#CBD5DB;cursor:pointer;padding:2px}
 .pick button.on{color:var(--gold)}
 @media(min-width:820px){.ops{grid-template-columns:repeat(2,1fr)}}
+
+.duo{display:grid;gap:14px;margin-bottom:34px}
+.duo .it{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.duo .ic{width:46px;height:46px;border-radius:14px;background:var(--ink);color:var(--green);display:grid;place-items:center;margin-bottom:12px}
+.duo h3{font-size:20px;margin-bottom:4px}.duo p{color:var(--mut);font-size:15px}
+.duo b.p{display:block;margin-top:10px;color:var(--green-d);font-size:15px}
+.vit-wrap{position:relative}
+.vit{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;padding:4px 2px 8px;scrollbar-width:none}
+.vit::-webkit-scrollbar{display:none}
+.sl{flex:0 0 82%;scroll-snap-align:start;border-radius:20px;overflow:hidden;position:relative;min-height:250px;background:linear-gradient(150deg,#74ACDF 0%,#2A6AA3 100%);color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.sl .art{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:70px;opacity:.95}
+.sl img.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sl .cap{position:relative;padding:16px 18px;background:linear-gradient(0deg,rgba(11,31,46,.85),rgba(11,31,46,0))}
+.sl h3{font-size:20px;margin-bottom:2px}.sl p{font-size:14px;opacity:.9;margin-bottom:10px}
+.sl a{display:inline-block;background:#fff;color:#0B1F2E;font-weight:700;font-size:14px;padding:8px 14px;border-radius:10px;text-decoration:none}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:12px}
+.dots button{width:8px;height:8px;border-radius:50%;border:0;background:#C9D6DF;cursor:pointer;padding:0}
+.dots button.on{background:var(--green-d);width:22px;border-radius:8px}
+@media(min-width:820px){.duo{grid-template-columns:1fr 1fr}.sl{flex-basis:calc((100% - 28px)/3)}}
 </style>
 </head>
 <body>
@@ -156,6 +175,29 @@ footer{border-top:6px solid transparent;border-image:linear-gradient(#74ACDF 0 3
     <p class="nota">Valores de referencia, sujetos a evaluación crediticia y aprobación.</p>
   </div>
 </div></div>
+
+<section class="alt"><div class="wrap">
+  <h2 class="t">Créditos y ventas en cuotas</h2>
+  <p class="sub">Dos formas de conseguir lo que necesitás, con cuotas fijas y claras.</p>
+  <div class="duo">
+    <div class="it">
+      <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.500"/><path d="M6 12h.01M18 12h.01"/></svg></div>
+      <h3>Créditos</h3>
+      <p>Plata en efectivo para lo que necesites, con cuotas semanales, quincenales o mensuales.</p>
+      <b class="p" id="duoCred"></b>
+    </div>
+    <div class="it">
+      <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div>
+      <h3>Ventas</h3>
+      <p>Llevate celulares, electrodomésticos, bicicletas y más, y pagalo en cuotas.</p>
+      <b class="p">Consultá el producto que buscás</b>
+    </div>
+  </div>
+  <div class="vit-wrap">
+    <div class="vit" id="vit" aria-label="Productos disponibles"></div>
+    <div class="dots" id="vdots"></div>
+  </div>
+</div></section>
 
 <section><div class="wrap">
   <h2 class="t">Cómo funciona</h2>
@@ -273,6 +315,14 @@ const CFG = {
     quincenal: { label: "Quincenal", tasa: 0.30, porMes: 2, cuotas: [2, 4, 6, 8] },
     mensual:   { label: "Mensual",   tasa: 0.33, porMes: 1, cuotas: [1, 2, 3, 4] }
   },
+  /* Vitrina de productos. Para usar una foto tuya: subila a la carpeta "fotos" del repositorio y poné su ruta en img, ej: "fotos/celulares.jpg" */
+  vitrina: [
+    { titulo: "Celulares",         texto: "Los mejores modelos en cuotas",   icono: "cel",   img: "" },
+    { titulo: "Electrodomésticos", texto: "Heladeras, lavarropas, TV y más", icono: "elec",  img: "" },
+    { titulo: "Bicicletas",        texto: "Para el trabajo o para pasear",   icono: "bici",  img: "" },
+    { titulo: "Notebooks",         texto: "Para estudiar y trabajar",        icono: "note",  img: "" },
+    { titulo: "Y mucho más",       texto: "Consultanos por lo que busques",  icono: "mas",   img: "" }
+  ],
   requisitos: [
     "DNI argentino vigente",
     "Ser mayor de 18 años",
@@ -410,6 +460,37 @@ $("fop").addEventListener("submit", async e => {
     $("fop").style.display = "none"; $("opD").style.display = "block";
   } catch (_) { er("No se pudo enviar. Probá de nuevo."); $("opS").disabled = false; $("opS").textContent = "Enviar opinión"; }
 });
+
+/* ===== vitrina ===== */
+const ICONOS = {
+  cel:  '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  elec: '<rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M6 10h12M9 5.500v2M9 12.500v3"/>',
+  bici: '<circle cx="5.500" cy="16" r="3.500"/><circle cx="18.500" cy="16" r="3.500"/><path d="M5.500 16 9 8h6l3.500 8M9 8l3 8M14 5h3"/>',
+  note: '<rect x="4" y="5" width="16" height="11" rx="1.500"/><path d="M2 19h20"/>',
+  mas:  '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'
+};
+$("duoCred").textContent = "Desde " + money(CFG.montoMin) + " hasta " + money(CFG.montoMax);
+(function(){
+  const v = $("vit"), d = $("vdots"), L = CFG.vitrina;
+  v.innerHTML = L.map(p => {
+    const arte = p.img ? '<img class="ph" src="' + esc2(p.img) + '" alt="' + esc2(p.titulo) + '" loading="lazy">'
+      : '<div class="art"><svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.100" stroke-linecap="round" stroke-linejoin="round">' + (ICONOS[p.icono] || ICONOS.mas) + '</svg></div>';
+    return '<div class="sl">' + arte + '<div class="cap"><h3>' + esc2(p.titulo) + '</h3><p>' + esc2(p.texto) + '</p><a target="_blank" rel="noopener" href="' + wa("Hola " + CFG.nombre + ", quiero consultar por: " + p.titulo) + '">Consultar</a></div></div>';
+  }).join("");
+  d.innerHTML = L.map((_, i) => '<button aria-label="Ir a ' + (i + 1) + '"></button>').join("");
+  const slides = [...v.children], dots = [...d.children];
+  const ir = i => v.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: "smooth" });
+  const actual = () => { let b = 0, m = 1e9; slides.forEach((s, i) => { const x = Math.abs(s.offsetLeft - slides[0].offsetLeft - v.scrollLeft); if (x < m) { m = x; b = i; } }); return b; };
+  const pinta = () => { const a = actual(); dots.forEach((x, i) => x.className = i === a ? "on" : ""); };
+  dots.forEach((x, i) => x.onclick = () => ir(i));
+  v.addEventListener("scroll", pinta, { passive: true });
+  let pausa = false;
+  ["touchstart", "mouseenter"].forEach(e => v.addEventListener(e, () => pausa = true, { passive: true }));
+  ["touchend", "mouseleave"].forEach(e => v.addEventListener(e, () => setTimeout(() => pausa = false, 3000), { passive: true }));
+  setInterval(() => { if (!pausa) ir((actual() + 1) % slides.length); }, 4500);
+  pinta();
+})();
+function esc2(t){ return String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
 paint();
 </script>
