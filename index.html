@@ -252,7 +252,7 @@ footer{border-top:6px solid transparent;border-image:linear-gradient(#74ACDF 0 3
 
 <footer><div class="wrap">
   <b>Créditos AR</b> · Una comunidad, no solo un crédito<br> · La Plata, Buenos Aires · Todo el país
-  <p>Los valores del simulador son de referencia y no constituyen una oferta. Todo crédito está sujeto a evaluación y aprobación. Antes de aceptar, te informamos el monto total a devolver y las condiciones. [COMPLETAR: datos de inscripción, TNA y CFT cuando correspondan]</p>
+  <p>Los valores del simulador son de referencia y no constituyen una oferta. Todo crédito está sujeto a evaluación y aprobación. Antes de aceptar, te informamos el monto total a devolver y las condiciones.</p>
 </div></footer>
 
 <a class="wa" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
@@ -266,11 +266,12 @@ const CFG = {
   nombre: "Créditos AR",
   whatsapp: "5492216437170",      // código de país + 9 + área + número
   montoMin: 50000, montoMax: 500000, montoPaso: 10000, montoInicial: 150000,
-  tasaMensual: 0.25,              // interés simple por mes sobre el monto (REFERENCIA: ajustar)
+  /* Interés: se cobra por cada mes de crédito, según la frecuencia de pago.
+     tasa = % por mes | porMes = cuotas que entran en 1 mes */
   frecuencias: {
-    semanal:   { label: "Semanal",   meses: 7/30,  cuotas: [4, 8, 12, 16] },
-    quincenal: { label: "Quincenal", meses: 15/30, cuotas: [2, 4, 6, 8] },
-    mensual:   { label: "Mensual",   meses: 1,      cuotas: [2, 3, 4, 6] }
+    semanal:   { label: "Semanal",   tasa: 0.28, porMes: 4, cuotas: [4, 8, 12, 16] },
+    quincenal: { label: "Quincenal", tasa: 0.30, porMes: 2, cuotas: [2, 4, 6, 8] },
+    mensual:   { label: "Mensual",   tasa: 0.33, porMes: 1, cuotas: [1, 2, 3, 4] }
   },
   requisitos: [
     "DNI argentino vigente",
@@ -291,7 +292,7 @@ let st = { monto: CFG.montoInicial, frec: "semanal", cuotas: 8 };
 
 function calc(){
   const f = CFG.frecuencias[st.frec];
-  const total = st.monto * (1 + CFG.tasaMensual * f.meses * st.cuotas);
+  const total = st.monto * (1 + f.tasa * (st.cuotas / f.porMes));
   const cuota = Math.ceil(total / st.cuotas / 100) * 100;
   return { cuota, total: cuota * st.cuotas, f };
 }
